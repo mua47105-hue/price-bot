@@ -1,0 +1,50 @@
+export const ASSETS = [
+  {
+    id: 'bitcoin',
+    symbol: 'BTC',
+    label: 'Bitcoin',
+    type: 'crypto',
+    source: 'coingecko',
+    color: '#f7931a',
+    currency: 'usd',
+  },
+  {
+    id: 'ethereum',
+    symbol: 'ETH',
+    label: 'Ethereum',
+    type: 'crypto',
+    source: 'coingecko',
+    color: '#8a92ff',
+    currency: 'usd',
+  },
+  {
+    id: 'gold',
+    symbol: 'XAU',
+    label: 'Gold',
+    type: 'metal',
+    source: 'metal',
+    color: '#f5c451',
+    currency: 'usd',
+    unit: 'per oz',
+  },
+  {
+    id: 'sp500',
+    symbol: 'SPX',
+    label: 'S&P 500',
+    type: 'index',
+    source: 'index',
+    color: '#34e7a0',
+    currency: 'usd',
+  },
+  {
+    id: 'eurusd',
+    symbol: 'EUR',
+    label: 'EUR / USD',
+    type: 'fx',
+    source: 'fx',
+    color: '#2dd4ff',
+    currency: 'usd',
+  },
+]
+
+export const ASSET_MAP = Object.fromEntries(ASSETS.map((a) => [a.id, a]))

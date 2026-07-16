@@ -15,10 +15,10 @@ export function analyze(history, changePct = 0) {
 
   if (r != null) {
     if (r < 30) {
-      score += 1
+      score += 1.5
       reasons.push(`RSI ${r.toFixed(1)} — oversold`)
     } else if (r > 70) {
-      score -= 1
+      score -= 1.5
       reasons.push(`RSI ${r.toFixed(1)} — overbought`)
     } else {
       reasons.push(`RSI ${r.toFixed(1)} — neutral`)
@@ -26,19 +26,19 @@ export function analyze(history, changePct = 0) {
   }
 
   if (m.macd > m.signal) {
-    score += 1
+    score += 0.5
     reasons.push('MACD above signal — momentum up')
   } else if (m.macd < m.signal) {
-    score -= 1
+    score -= 0.5
     reasons.push('MACD below signal — momentum down')
   }
 
   if (lastPrice && lastSma) {
     if (lastPrice > lastSma) {
-      score += 0.5
+      score += 0.25
       reasons.push('Price above SMA20')
     } else {
-      score -= 0.5
+      score -= 0.25
       reasons.push('Price below SMA20')
     }
   }
@@ -52,7 +52,7 @@ export function analyze(history, changePct = 0) {
   }
 
   const signal =
-    score >= 1.5 ? 'buy' : score <= -1.5 ? 'sell' : 'hold'
+    score >= 0.5 ? 'buy' : score <= -0.5 ? 'sell' : 'hold'
 
   return {
     rsi: r,

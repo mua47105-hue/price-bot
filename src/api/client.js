@@ -51,13 +51,21 @@ export function setCached(key, data) {
 }
 
 export function buildNormalized({ id, symbol, label, type, price, changePct, history }) {
+  const safePrice = Number.isFinite(price) ? price : 0
+  const safeChange = Number.isFinite(changePct) ? changePct : 0
+  const safeHistory = Array.isArray(history)
+    ? history.filter((h) => h && Number.isFinite(h.p)).map((h) => ({ t: h.t, p: h.p }))
+    : []
+  if (!Number.isFinite(safePrice)) {
+    throw new Error(`Invalid price for ${id ?? symbol ?? 'unknown'}`)
+  }
   return {
     id,
     symbol,
     label,
     type,
-    price,
-    changePct: changePct ?? 0,
-    history: history ?? [],
+    price: safePrice,
+    changePct: safeChange,
+    history: safeHistory,
   }
 }
